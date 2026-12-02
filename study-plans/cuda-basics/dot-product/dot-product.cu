@@ -7,7 +7,7 @@ __global__ void dot_kernel(const float* A, const float* B, float* result, int N)
     __shared__ float s[256];
     s[tid] = 0;
     if(idx < N){
-        s[tid] += A[idx]*B[idx];
+        s[tid] = A[idx]*B[idx];
     }
     __syncthreads();
     for(int i = blockDim.x/2; i > 0; i/=2){
